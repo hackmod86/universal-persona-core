@@ -1,23 +1,109 @@
-# Universal Persona Core (UPC) — v1.1 Open Hardware Specification
+# Universal Persona Core (UPC) — v1.2
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24911059.svg)](https://doi.org/10.5281/zenodo.24911059)
-**License:** CERN Open Hardware Licence Version 2 - Permissive (`CERN-OHL-P-2.0`)  
+[![License: CERN-OHL-P v2](https://img.shields.io/badge/License-CERN--OHL--P%20v2-blue.svg)](https://ohwr.org/project/cernohl/wikis/Documents/CERN-OHL-version-2)
+[![DOI](https://img.shields.io/badge/Zenodo%20Concept%20DOI-10.5281%2Fzenodo.24911059-blue.svg)](https://doi.org/10.5281/zenodo.24911059)
+[![Release](https://img.shields.io/badge/Release-v1.2-0284c7.svg)](#whats-new-in-v12)
+
 **Author:** Nick Mela (`hackmod86`)  
-**Prior Art Archive:** https://doi.org/10.5281/zenodo.24911059
+**License:** CERN Open Hardware Licence Version 2 — Permissive (`CERN-OHL-P v2`)
 
-## Overview
-The **Universal Persona Core (UPC)** is an open-hardware architecture for a rugged, hot-swappable local AI compute and redundant memory cartridge. Instead of locking your local LLM weights, voice profile, and episodic vector database inside a single proprietary gadget, the UPC treats the cognitive/memory core as a standardized, console-style cartridge that docks into any custom chassis (animatronic bust, rover, desktop display, vehicle rig, or wearable).
+The **Universal Persona Core (UPC)** is an open-hardware, portable physical cartridge engineered to decouple persistent AI memory, calibrated conversational shorthand, and user-defined behavioral guardrails from proprietary cloud platforms. Instead of starting over every time compute hardware or model providers change, the UPC acts as a self-sovereign, hardware-custodied "persona module" you can physically dock into any compatible workstation, mobile rig, or cloud bridge.
 
-## Core Architecture
-* **Radial "Asterisk" PCB Layout & Central Cooling Chimney:** Four vertical daughterboards slot into a base backplane around an axial, helical-rifled 6061-T6 aluminum exhaust core:
-  1. **Neural Processing Board (NPB):** Modular flagship smartphone SoC/NPU running quantized local LLMs, STT, and TTS with hardware mic/camera kill-switches.
-  2. **Non-Volatile "RAM-Style" Primary Array (NVMA):** Edge-connector flash sticks mechanically locked against drop shock for low-latency active weights and databases.
-  3. **Microcontroller I/O Bridge (MCU):** ESP32-S3 / RP2350 handling real-time GPIO, servo telemetry, and hardware interrupts.
-  4. **Magnetic Breakaway Mirror Hub (MBMH):** Secondary microSD array attached via spring-loaded magnetic pogo pins for zero-wear hot-swapping.
-* **Self-Healing "Local BitTorrent" RAID Memory:** Episodic memory and vector DBs are chunked, hashed, and mirrored across Tier 1 (hardwired internal) and Tier 2 (magnetic hub) arrays with automatic parity recovery and a trickle-charged CMOS keepalive cell.
-* **Aerospace Bayonet Breech-Lock Dock:** Push-and-twist MIL-style bottom connector with an asymmetrical master keyway and chassis-ID pins for automatic host reconfiguration.
-* **Dual-Mode Kinetic Hot-Swap UPS:** A side planetary-geared crank/hex-driver service port and a backup perimeter-weighted flywheel travel cap charge internal supercapacitors to hold RAM-retention sleep during chassis swaps without wall power.
+---
 
-## Call for Builders
-This specification is released freely to the open-hardware and local-AI communities. If you want to breadboard a Version 0.1 proof of concept (Android SoC + ESP32-S3 bridge + 3D-printed bayonet dock), fork this repo and build away.
+## System Architecture & Cryptographic Trust Topology
 
+```text
++-----------------------------------------------------------------------+        +-------------------------------+
+|          UNIVERSAL PERSONA CORE (UPC v1.2) — AIR-GAPPED MODULE        |        |   L2 BLOCKCHAIN ANCHOR        |
+|                                                                       |        |  • W3C DID Registry           |
+|  [NFC Signet Ring] --13.56MHz--> [NFC Coil + CC EAL6+ Secure Element] |        |  • Periodic Merkle State Root |
+|  (CC EAL6+ / ~4cm)               (W3C DID Key Vault & Guardrail Lock) |        |  • ERC-4337 Escrow Vault      |
+|                                              |                        |        |  (Zero Raw Memory On-Chain)   |
+|                                              v                        |        +---------------+---------------+
+|                                 +-------------------------+           |                        ^
+|                                 |  ESP32-S3 / RP2350 MCU  |===========+=== [MIL-DTL-38999] ====+
+|                                 |  Schema Gate & Hasher   |           |       Breech-Lock      |
+|                                 +---+--------+--------+---+           |          Dock          v
+|                                     |        |        |               |        +-------------------------------+
+|                        +------------+        |        +------------+  |        |  EXTERNAL HOST / ROBOTICS     |
+|                        v                     v                     v  |        |  • Workstation / Cloud GPU    |
+|               [SoC Neural Board]   [Encrypted Flash]   [RAID Mirror]  |        |  • Autonomous Agents / Bots   |
+|               (Helical Chimney)    (Weights/Memory)   (Flywheel UPS)  |        |  • Structured Schema Only     |
++-----------------------------------------------------------------------+        |  [X] Latent Vectors Blocked   |
+                                                                                 +-------------------------------+
+```
+
+---
+
+## What's New in v1.2
+
+While **v1.1** established the physical, thermal, and power-resilient cartridge architecture, **v1.2** adds a complete **cryptographic custody, authentication, and accountability layer**:
+
+1. **Hardware Root of Trust & W3C DID (`CC EAL6+` Secure Element):** Pairs the `ESP32-S3` / `RP2350` MCU bridge with a tamper-resistant Secure Element to anchor a portable **Decentralized Identifier (DID)** without vendor lock-in.
+2. **Seedless Passive NFC Signet Ring:** Replaces vulnerable 24-word paper seed phrases with a battery-free **13.56 MHz NFC wearable ring** housing an `EAL6+` Secure Element—requiring physical proximity (~4 cm) to unlock sensitive memory or authorize external agents.
+3. **Tiered M-of-N Custody Topologies:** Supports **Solo + Cold Spare (1-of-2)** disaster recovery, **Household "Wedding Band" (1-of-2)** shared access with automatic inheritance, and **Crew/Team (M-of-N)** multi-sig tap quorums.
+4. **Off-Chain Encrypted Storage + On-Chain Merkle Verification:** Keeps raw embeddings and conversation logs local while periodically anchoring Merkle state roots on a low-fee L2 ledger to detect and roll back host-side memory poisoning.
+5. **Immutable Behavioral Guardrails ("Engineered Friction"):** Cryptographically hash-locks baseline personality boundaries and disagreement thresholds against silent corporate A/B tampering or pay-to-win sycophancy sliders.
+6. **"Digital Traveler" Accountability & `ERC-4337` Escrow:** Implements aerospace-style cryptographic badge sign-offs (**Know Your Agent / KYA** human-sponsor delegation), tamper-evident black-box audit logs, and smart-contract escrow bonding.
+7. **Anti-Steganography Schema Bottleneck:** Enforces a structured, human-auditable serialization gate at the MCU bridge, blocking direct external latent-state injection ("neuralese") and covert memory dead-drops.
+
+---
+
+## Seedless NFC Custody Topologies
+
+```text
+  1. SOLO + COLD SPARE (1-of-2)        2. HOUSEHOLD BAND (1-of-2)          3. CREW QUORUM (M-of-N)
+  ┌───────────────────────────┐        ┌───────────────────────────┐        ┌───────────────────────────┐
+  │  (O) Daily   (O) Safe     │        │  (O)+(O) Partner Rings    │        │  (O)   (O)   (O)  Rings   │
+  │  • Zero paper seed words  │        │  • Shared household vault │        │  • Role-scoped daily ops  │
+  │  • Diffie-Hellman clone   │        │  • Isolated private zones │        │  • 2-of-3 / 3-of-5 tap    │
+  │  • Instant HW recovery    │        │  • Spousal inheritance    │        │    for guardrail/fund ops │
+  └───────────────────────────┘        └───────────────────────────┘        └───────────────────────────┘
+```
+
+---
+
+## "Digital Traveler" Accountability Pipeline
+
+```text
+  [1. NFC Ring Tap] ---> [2. Scoped Execution] ---> [3. Black-Box Flight Log] ---> [4. Clear Attribution]
+   Human Sponsor signs    Agent / Robot runs via     Cross-signed against L2        Separates operator intent
+   KYA Credential, cap    ERC-4337 escrow under      Merkle state roots to          from vendor model defect
+   & TTL expiration       MCU schema bottleneck      verify guardrail integrity     or actuator failure
+```
+
+---
+
+## Core Hardware Architecture (v1.1 + v1.2)
+
+| Subsystem | Specification |
+| :--- | :--- |
+| **Chassis & Cooling** | Radial asterisk PCB topology surrounding a central helical-rifled thermal chimney |
+| **Compute & Storage** | Dedicated smartphone-class SoC neural board paired with a high-endurance non-volatile flash array |
+| **MCU Bridge & Security** | `ESP32-S3` / `RP2350` microcontroller bridge + `CC EAL6+` Secure Element (`ATECC608B` / `SE050` class) |
+| **Wearable Auth Coil** | Integrated `13.56 MHz` NFC transceiver (`ST25R3916` / `PN532` class) in top cap / dock bezel for passive signet-ring handshake |
+| **Redundancy & Keepalive** | Magnetic breakaway mirror hub with self-healing local RAID and CMOS keepalive |
+| **Docking & Power** | `MIL-DTL-38999` bayonet breech-lock dock with dual-mode kinetic/flywheel UPS protection |
+
+---
+
+## Repository Structure
+
+```text
+universal-persona-core/
+├── docs/
+│   └── Universal_Persona_Core_v1.2.pdf   # Official v1.2 Engineering Design Brief
+├── hardware/                             # Radial PCB schematics, chimney CAD, NFC coil placement
+├── firmware/                             # MCU bridge & Secure Element DID handshake specs
+├── LICENSE                               # CERN-OHL-P v2
+└── README.md                             # Project overview & revision changelog
+```
+
+---
+
+## Citation & Prior Art
+
+If you build upon, fork, or reference this architecture, please preserve attribution under `CERN-OHL-P v2`:
+
+> Mela, N. (`hackmod86`). (2026). *Universal Persona Core (UPC) — v1.2 Engineering Design Brief*. Zenodo. Concept DOI: `10.5281/zenodo.24911059`
