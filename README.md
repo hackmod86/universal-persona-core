@@ -1,5 +1,17 @@
 # Universal Persona Core (UPC) — v1.2
 
+## Conceptual Hardware Renders & Exploded Stack
+
+![Universal Persona Core v1.1 vs v1.2 Hardware Render](assets/upc_v1_1_vs_v1_2_render.jpg)
+*Side-by-side conceptual comparison of the UPC v1.1 baseline compute/memory cartridge (left) and the v1.2 secure custody revision with integrated 13.56 MHz NFC induction collar, status LEDs, and wearable CC EAL6+ signet ring (right).*
+
+---
+
+### Internal Assembly & Tiered PCB Breakout (`v1.2`)
+
+![Universal Persona Core v1.2 Exploded Breakout Diagram](assets/upc_v1_2_exploded_breakout.jpg)
+*Exploded architectural breakout detailing the helical-rifled central cooling chimney, tiered circular PCB stack (MCU bridge, Neural SoC, RAID flash array, and kinetic UPS), magnetic breakaway mirror hub, and MIL-DTL-38999 Series III bayonet breech-lock dock.*
+
 [![License: CERN-OHL-P v2](https://img.shields.io/badge/License-CERN--OHL--P%20v2-blue.svg)](https://ohwr.org/project/cernohl/wikis/Documents/CERN-OHL-version-2)
 [![DOI](https://img.shields.io/badge/Zenodo%20Concept%20DOI-10.5281%2Fzenodo.24911059-blue.svg)](https://doi.org/10.5281/zenodo.24911059)
 [![Release](https://img.shields.io/badge/Release-v1.2-0284c7.svg)](#whats-new-in-v12)
